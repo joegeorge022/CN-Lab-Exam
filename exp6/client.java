@@ -1,25 +1,21 @@
 import java.net.*;
 import java.util.*;
 
-class client {
+public class client {
     public static void main(String[] args) throws Exception {
-        DatagramSocket socket = new DatagramSocket();
-        Scanner sc = new Scanner(System.in);
+        DatagramSocket ds=new DatagramSocket();
+        Scanner sc=new Scanner(System.in);
+        InetAddress ip=InetAddress.getByName("localhost");
 
         System.out.print("Enter sentence: ");
-        String sentence = sc.nextLine();
+        byte[] sentence = sc.nextLine().getBytes(); //get input and convert to byte in same line
+        ds.send(new DatagramPacket(sentence,sentence.length,ip,5501));
 
-        byte[] message = sentence.getBytes();
-        InetAddress ip = InetAddress.getByName("localhost");
-        socket.send(new DatagramPacket(message, message.length, ip, 5501));
-
-        byte[] receivedData = new byte[2048];
-        DatagramPacket receivedPacket = new DatagramPacket(receivedData, receivedData.length);
-        socket.receive(receivedPacket);
-
-        String translatedSentence = new String(receivedPacket.getData(), 0, receivedPacket.getLength());
-        System.out.println("Translated sentence: " + translatedSentence);
-
-        socket.close();
+        byte[] receiveData=new byte[2048];
+        DatagramPacket receivePacket=new DatagramPacket(receiveData,receiveData.length);
+        ds.receive(receivePacket);
+        System.out.println(new String(receivePacket.getData(),0,receivePacket.getLength()));
+        
+        ds.close();
     }
 }
