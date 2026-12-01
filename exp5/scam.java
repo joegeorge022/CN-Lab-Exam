@@ -1,4 +1,4 @@
-
+//Client.java
 import java.util.*;
 
 public class scam {
@@ -89,5 +89,15 @@ public class scam {
             result = "Normal Matrix";
 
         System.out.println("\nMatrix Type: " + result);
+    }
+}
+
+//Server.java
+class Server {
+    public static void main(String[] args) {
+        System.out.println(" Server Active...");
+        while (true) {
+            continue;
+        }
     }
 }

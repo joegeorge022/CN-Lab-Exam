@@ -1,3 +1,4 @@
+//Client.java
 import java.util.*;
 
 public class scam {
@@ -20,5 +21,15 @@ public class scam {
         sentence = sentence.replace("nvm", "never mind");
 
         System.out.println("Translated: " + sentence);
+    }
+}
+
+//Server.java
+class Server {
+    public static void main(String[] args) {
+        System.out.println(" Server Active...");
+        while (true) {
+            continue;
+        }
     }
 }
