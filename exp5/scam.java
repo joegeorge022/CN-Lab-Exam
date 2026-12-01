@@ -1,7 +1,7 @@
 
 import java.util.*;
 
-public class TCPClient {
+public class scam {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
