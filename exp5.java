@@ -18,18 +18,15 @@ public class client {
 
         int[][] matrix=new int[n][n];
 
-        for(int i=0;i<n;i++)
-        {
-            for(int j=0;j<n;j++)
-            {
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
                 matrix[i][j]=rand.nextInt(50)+1;
             }
         }
 
         int type=rand.nextInt(4);
 
-        switch(type)
-        {
+        switch(type){
             case 0:         //Upper
                 for(int i=0;i<n;i++)
                     for(int j=0;j<n;j++)
@@ -57,22 +54,19 @@ public class client {
 
         System.out.println("\nGenerated Matrix");
 
-        for(int i=0;i<n;i++)
-        {
+        for(int i=0;i<n;i++){
             for(int j=0;j<n;j++)
                 System.out.print(matrix[i][j]+" ");
             System.out.println();
         }
 
-        ObjectOutputStream out =
-                new ObjectOutputStream(socket.getOutputStream());
+        ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
 
         out.writeInt(n);
         out.writeObject(matrix);
         out.flush();
 
-        DataInputStream in =
-                new DataInputStream(socket.getInputStream());
+        DataInputStream in = new DataInputStream(socket.getInputStream());
 
         String result=in.readUTF();
 
@@ -83,8 +77,7 @@ public class client {
 }
 
 
-
-//SERVER 
+//SERVER  
 import java.io.*;
 import java.net.*;
 
@@ -106,8 +99,7 @@ public class server {
 
         System.out.println("\nReceived Matrix:");
 
-        for(int i=0;i<n;i++)
-        {
+        for(int i=0;i<n;i++){
             for(int j=0;j<n;j++)
                 System.out.print(matrix[i][j]+" ");
             System.out.println();
@@ -117,10 +109,8 @@ public class server {
         boolean lower=true;
         boolean diagonal=true;
 
-        for(int i=0;i<n;i++)
-        {
-            for(int j=0;j<n;j++)
-            {
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
                 if(i>j && matrix[i][j]!=0)
                     upper=false;
 
@@ -145,8 +135,7 @@ public class server {
 
         System.out.println("\nMatrix Type : "+result);
 
-        DataOutputStream out =
-                new DataOutputStream(socket.getOutputStream());
+        DataOutputStream out = new DataOutputStream(socket.getOutputStream());
 
         out.writeUTF(result);
 
