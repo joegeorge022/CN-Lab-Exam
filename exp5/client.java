@@ -7,9 +7,7 @@ public class client {
     public static void main(String[] args) throws Exception {
 
         Socket socket = new Socket("localhost",9002);
-
         Scanner sc = new Scanner(System.in);
-
         Random rand = new Random();
 
         System.out.print("Enter order of matrix : ");
@@ -52,7 +50,6 @@ public class client {
         }
 
         System.out.println("\nGenerated Matrix");
-
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++)
                 System.out.print(matrix[i][j]+" ");
@@ -60,15 +57,12 @@ public class client {
         }
 
         ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
-
         out.writeInt(n);
         out.writeObject(matrix);
         out.flush();
 
         DataInputStream in = new DataInputStream(socket.getInputStream());
-
         String result=in.readUTF();
-
         System.out.println("\nMatrix Type : "+result);
 
         socket.close();
