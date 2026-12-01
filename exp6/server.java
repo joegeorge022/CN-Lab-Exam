@@ -5,10 +5,9 @@ public class server {
         DatagramSocket ds = new DatagramSocket(5501);
         System.out.println("Server Started");
 
-        byte[] receiveData = new byte[2048];
-        DatagramPacket receivedPacket = new DatagramPacket(receiveData, receiveData.length);
-        ds.receive(receivedPacket);
-        String sentence = new String(receivedPacket.getData(), 0, receivedPacket.getLength());
+        DatagramPacket receivePacket = new DatagramPacket(new byte[2048], 2048);
+        ds.receive(receivePacket);
+        String sentence = new String(receivePacket.getData(), 0, receivePacket.getLength());
 
         sentence = sentence.replace("tbh", "to be honest");
         sentence = sentence.replace("ig", "I guess");
@@ -25,7 +24,7 @@ public class server {
         byte[] sendData = sentence.getBytes();
 
         ds.send(new DatagramPacket(sendData, sendData.length,
-                receivedPacket.getAddress(), receivedPacket.getPort()));
+                receivePacket.getAddress(), receivePacket.getPort()));
 
         ds.close();
     }

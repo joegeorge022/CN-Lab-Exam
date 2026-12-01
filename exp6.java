@@ -9,13 +9,15 @@ public class client {
         InetAddress ip=InetAddress.getByName("localhost");
 
         System.out.print("Enter sentence: ");
-        byte[] sentence = sc.nextLine().getBytes(); //get input and convert to byte in same line
-        ds.send(new DatagramPacket(sentence,sentence.length,ip,5501));
+        String sentence = sc.nextLine();
+        byte[] sendData = sentence.getBytes();
+        ds.send(new DatagramPacket(sendData,sendData.length,ip,5501));
 
-        byte[] receiveData=new byte[2048];
-        DatagramPacket receivePacket=new DatagramPacket(receiveData,receiveData.length);
+        DatagramPacket receivePacket = new DatagramPacket(new byte[2048], 2048);
         ds.receive(receivePacket);
-        System.out.println(new String(receivePacket.getData(),0,receivePacket.getLength()));
+
+        String translated = new String(receivePacket.getData(), 0, receivePacket.getLength());
+        System.out.println(translated);
         
         ds.close();
     }
@@ -30,10 +32,9 @@ public class server {
         DatagramSocket ds = new DatagramSocket(5501);
         System.out.println("Server Started");
 
-        byte[] receiveData = new byte[2048];
-        DatagramPacket receivedPacket = new DatagramPacket(receiveData, receiveData.length);
-        ds.receive(receivedPacket);
-        String sentence = new String(receivedPacket.getData(), 0, receivedPacket.getLength());
+        DatagramPacket receivePacket = new DatagramPacket(new byte[2048], 2048);
+        ds.receive(receivePacket);
+        String sentence = new String(receivePacket.getData(), 0, receivePacket.getLength());
 
         sentence = sentence.replace("tbh", "to be honest");
         sentence = sentence.replace("ig", "I guess");
@@ -50,7 +51,7 @@ public class server {
         byte[] sendData = sentence.getBytes();
 
         ds.send(new DatagramPacket(sendData, sendData.length,
-                receivedPacket.getAddress(), receivedPacket.getPort()));
+                receivePacket.getAddress(), receivePacket.getPort()));
 
         ds.close();
     }

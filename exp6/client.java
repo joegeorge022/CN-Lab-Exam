@@ -8,13 +8,15 @@ public class client {
         InetAddress ip=InetAddress.getByName("localhost");
 
         System.out.print("Enter sentence: ");
-        byte[] sentence = sc.nextLine().getBytes(); //get input and convert to byte in same line
-        ds.send(new DatagramPacket(sentence,sentence.length,ip,5501));
+        String sentence = sc.nextLine();
+        byte[] sendData = sentence.getBytes();
+        ds.send(new DatagramPacket(sendData,sendData.length,ip,5501));
 
-        byte[] receiveData=new byte[2048];
-        DatagramPacket receivePacket=new DatagramPacket(receiveData,receiveData.length);
+        DatagramPacket receivePacket = new DatagramPacket(new byte[2048], 2048);
         ds.receive(receivePacket);
-        System.out.println(new String(receivePacket.getData(),0,receivePacket.getLength()));
+
+        String translated = new String(receivePacket.getData(), 0, receivePacket.getLength());
+        System.out.println(translated);
         
         ds.close();
     }
