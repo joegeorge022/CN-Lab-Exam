@@ -4,8 +4,9 @@ class client {
     public static void main(String[] args) throws Exception {
         DatagramSocket ds = new DatagramSocket();
         InetAddress ip = InetAddress.getByName("localhost");
-        byte[] b = "TIME".getBytes();
-        ds.send(new DatagramPacket(b,b.length,ip,5503));
+        
+        byte[] sendData = "TIME".getBytes();
+        ds.send(new DatagramPacket(sendData, sendData.length, ip, 5503));
 
         DatagramPacket receivePacket = new DatagramPacket(new byte[100],100);
         ds.receive(receivePacket);
