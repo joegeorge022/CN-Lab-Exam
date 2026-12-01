@@ -5,17 +5,13 @@ import java.util.*;
 
 public class TCPClient {
     public static void main(String[] args) throws Exception {
-
         Socket s = new Socket("localhost", 9002);
 
         Scanner sc = new Scanner(System.in);
         Random rand = new Random();
 
-        DataOutputStream out =
-            new DataOutputStream(s.getOutputStream());
-
-        DataInputStream in =
-            new DataInputStream(s.getInputStream());
+        DataOutputStream out = new DataOutputStream(s.getOutputStream());
+        DataInputStream in = new DataInputStream(s.getInputStream());
 
         System.out.print("Enter order of matrix: ");
         int n = sc.nextInt();
@@ -99,7 +95,7 @@ import java.net.*;
 
 public class TCPServer {
     public static void main(String[] args) throws Exception {
-
+        
         ServerSocket ss = new ServerSocket(9002);
 
         System.out.println("Server waiting for connection...");
@@ -108,11 +104,8 @@ public class TCPServer {
 
         System.out.println("Client connected.");
 
-        DataInputStream in =
-            new DataInputStream(s.getInputStream());
-
-        DataOutputStream out =
-            new DataOutputStream(s.getOutputStream());
+        DataInputStream in = new DataInputStream(s.getInputStream());
+        DataOutputStream out = new DataOutputStream(s.getOutputStream());
 
         // Receive matrix
         int n = in.readInt();
