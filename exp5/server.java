@@ -54,6 +54,7 @@ public class server {
 
         DataOutputStream out = new DataOutputStream(socket.getOutputStream());
         out.writeUTF(result);
+        out.flush(); //not strictly necessary, but good practice to flush the stream after writing data
 
         socket.close();
         server.close();
