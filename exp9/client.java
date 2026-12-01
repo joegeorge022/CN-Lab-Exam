@@ -2,7 +2,7 @@ import java.net.*;
 import java.io.*;
 import java.util.*;
 
-class FileClient {
+class client {
     public static void main(String[] args) throws Exception {
         Socket s = new Socket("localhost",5504);
         BufferedReader in = new BufferedReader(

@@ -2,7 +2,7 @@ import java.net.*;
 import java.io.*;
 import java.util.*;
 
-class ChatServer {
+class server {
     static Vector<PrintWriter> clients = new Vector<>();
 
     public static void main(String[] args) throws Exception {
