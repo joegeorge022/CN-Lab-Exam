@@ -3,87 +3,82 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 
-public class TCPClient {
+public class client {
+
     public static void main(String[] args) throws Exception {
-        Socket s = new Socket("localhost", 9002);
+
+        Socket socket = new Socket("localhost",9002);
 
         Scanner sc = new Scanner(System.in);
+
         Random rand = new Random();
 
-        DataOutputStream out = new DataOutputStream(s.getOutputStream());
-        DataInputStream in = new DataInputStream(s.getInputStream());
+        System.out.print("Enter order of matrix : ");
+        int n=sc.nextInt();
 
-        System.out.print("Enter order of matrix: ");
-        int n = sc.nextInt();
+        int[][] matrix=new int[n][n];
 
-        if (n <= 0) {
-            System.out.println("Invalid matrix size");
-            s.close();
-            return;
-        }
-
-        int a[][] = new int[n][n];
-
-        // Generate random numbers from 1 to 50
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                a[i][j] = rand.nextInt(50) + 1;
+        for(int i=0;i<n;i++)
+        {
+            for(int j=0;j<n;j++)
+            {
+                matrix[i][j]=rand.nextInt(50)+1;
             }
         }
 
-        // Randomly select matrix type
-        int type = rand.nextInt(4);
+        int type=rand.nextInt(4);
 
-        switch (type) {
-
-            case 0: // Upper Triangular
-                for (int i = 0; i < n; i++)
-                    for (int j = 0; j < n; j++)
-                        if (i > j)
-                            a[i][j] = 0;
+        switch(type)
+        {
+            case 0:         //Upper
+                for(int i=0;i<n;i++)
+                    for(int j=0;j<n;j++)
+                        if(i>j)
+                            matrix[i][j]=0;
                 break;
 
-            case 1: // Lower Triangular
-                for (int i = 0; i < n; i++)
-                    for (int j = 0; j < n; j++)
-                        if (i < j)
-                            a[i][j] = 0;
+            case 1:         //Lower
+                for(int i=0;i<n;i++)
+                    for(int j=0;j<n;j++)
+                        if(i<j)
+                            matrix[i][j]=0;
                 break;
 
-            case 2: // Diagonal
-                for (int i = 0; i < n; i++)
-                    for (int j = 0; j < n; j++)
-                        if (i != j)
-                            a[i][j] = 0;
+            case 2:         //Diagonal
+                for(int i=0;i<n;i++)
+                    for(int j=0;j<n;j++)
+                        if(i!=j)
+                            matrix[i][j]=0;
                 break;
 
-            case 3: // Normal Matrix
+            default:        //Normal Matrix
                 break;
         }
 
-        System.out.println("\nGenerated Matrix:");
+        System.out.println("\nGenerated Matrix");
 
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++)
-                System.out.print(a[i][j] + " ");
+        for(int i=0;i<n;i++)
+        {
+            for(int j=0;j<n;j++)
+                System.out.print(matrix[i][j]+" ");
             System.out.println();
         }
 
-        // Send matrix to server
+        ObjectOutputStream out =
+                new ObjectOutputStream(socket.getOutputStream());
+
         out.writeInt(n);
-
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < n; j++)
-                out.writeInt(a[i][j]);
-
+        out.writeObject(matrix);
         out.flush();
 
-        // Receive result
-        String result = in.readUTF();
+        DataInputStream in =
+                new DataInputStream(socket.getInputStream());
 
-        System.out.println("\nMatrix Type: " + result);
+        String result=in.readUTF();
 
-        s.close();
+        System.out.println("\nMatrix Type : "+result);
+
+        socket.close();
     }
 }
 
@@ -93,73 +88,69 @@ public class TCPClient {
 import java.io.*;
 import java.net.*;
 
-public class TCPServer {
-    public static void main(String[] args) throws Exception {
-        
-        ServerSocket ss = new ServerSocket(9002);
+public class server {
 
+    public static void main(String[] args) throws Exception {
+
+        ServerSocket server = new ServerSocket(9002);
         System.out.println("Server waiting for connection...");
 
-        Socket s = ss.accept();
+        Socket socket = server.accept();
+        System.out.println("Client Connected.");
 
-        System.out.println("Client connected.");
+        ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
 
-        DataInputStream in = new DataInputStream(s.getInputStream());
-        DataOutputStream out = new DataOutputStream(s.getOutputStream());
-
-        // Receive matrix
         int n = in.readInt();
-        int a[][] = new int[n][n];
 
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < n; j++)
-                a[i][j] = in.readInt();
+        int[][] matrix = (int[][]) in.readObject();
 
         System.out.println("\nReceived Matrix:");
 
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++)
-                System.out.print(a[i][j] + " ");
+        for(int i=0;i<n;i++)
+        {
+            for(int j=0;j<n;j++)
+                System.out.print(matrix[i][j]+" ");
             System.out.println();
         }
 
-        // Check matrix type
-        boolean upper = true;
-        boolean lower = true;
-        boolean diagonal = true;
+        boolean upper=true;
+        boolean lower=true;
+        boolean diagonal=true;
 
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
+        for(int i=0;i<n;i++)
+        {
+            for(int j=0;j<n;j++)
+            {
+                if(i>j && matrix[i][j]!=0)
+                    upper=false;
 
-                if (i > j && a[i][j] != 0)
-                    upper = false;
+                if(i<j && matrix[i][j]!=0)
+                    lower=false;
 
-                if (i < j && a[i][j] != 0)
-                    lower = false;
-
-                if (i != j && a[i][j] != 0)
-                    diagonal = false;
+                if(i!=j && matrix[i][j]!=0)
+                    diagonal=false;
             }
         }
 
         String result;
 
-        if (diagonal)
-            result = "Diagonal Matrix";
-        else if (upper)
-            result = "Upper Triangular Matrix";
-        else if (lower)
-            result = "Lower Triangular Matrix";
+        if(diagonal)
+            result="Diagonal Matrix";
+        else if(upper)
+            result="Upper Triangular Matrix";
+        else if(lower)
+            result="Lower Triangular Matrix";
         else
-            result = "Normal Matrix";
+            result="Normal Matrix";
 
-        System.out.println("\nMatrix Type: " + result);
+        System.out.println("\nMatrix Type : "+result);
 
-        // Send result to client
+        DataOutputStream out =
+                new DataOutputStream(socket.getOutputStream());
+
         out.writeUTF(result);
-        out.flush();
 
-        s.close();
-        ss.close();
+        socket.close();
+        server.close();
     }
 }
