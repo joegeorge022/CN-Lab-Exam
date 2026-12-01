@@ -2,45 +2,63 @@
 import java.net.*;
 import java.util.*;
 
-class UDPClient {
+class client {
     public static void main(String[] args) throws Exception {
-        DatagramSocket ds=new DatagramSocket();
-        Scanner sc=new Scanner(System.in);
+        DatagramSocket socket = new DatagramSocket();
+        Scanner sc = new Scanner(System.in);
 
         System.out.print("Enter sentence: ");
-        byte[] b=sc.nextLine().getBytes();
-        InetAddress ip=InetAddress.getByName("localhost");
-        ds.send(new DatagramPacket(b,b.length,ip,5501));
+        String sentence = sc.nextLine();
 
-        byte[] r=new byte[2048];
-        DatagramPacket p=new DatagramPacket(r,r.length);
-        ds.receive(p);
-        System.out.println(new String(p.getData(),0,p.getLength()));
-        ds.close();
+        byte[] message = sentence.getBytes();
+        InetAddress ip = InetAddress.getByName("localhost");
+        socket.send(new DatagramPacket(message, message.length, ip, 5501));
+
+        byte[] receivedData = new byte[2048];
+        DatagramPacket receivedPacket = new DatagramPacket(receivedData, receivedData.length);
+        socket.receive(receivedPacket);
+
+        String translatedSentence = new String(receivedPacket.getData(), 0, receivedPacket.getLength());
+        System.out.println("Translated sentence: " + translatedSentence);
+
+        socket.close();
     }
 }
+
 
 //SERVER
 import java.net.*;
 
-class UDPServer {
+class server {
     public static void main(String[] args) throws Exception {
-        DatagramSocket ds = new DatagramSocket(5501);
-        String[] a={"tbh","ig","tbf","atm","irl","lol","asap","omg","ttyl","idk","nvm"};
-        String[] b={"to be honest","I guess","to be fair","at the moment",
-            "in real life","laughing out loud","as soon as possible",
-            "oh my God","talk to you later","I don't know","never mind"};
+        DatagramSocket socket = new DatagramSocket(5501);
+        System.out.println("Server Started");
 
-        byte[] buf=new byte[2048];
-        DatagramPacket p=new DatagramPacket(buf,buf.length);
-        ds.receive(p);
-        String msg=new String(p.getData(),0,p.getLength());
+        byte[] receivedData = new byte[2048];
+        DatagramPacket receivedPacket = new DatagramPacket(receivedData, receivedData.length);
+        socket.receive(receivedPacket);
 
-        for(int i=0;i<a.length;i++)
-            msg=msg.replaceAll("(?i)\\b"+a[i]+"\\b",b[i]);
+        String sentence = new String(receivedPacket.getData(), 0, receivedPacket.getLength());
+        System.out.println("Received: " + sentence);
 
-        byte[] reply=msg.getBytes();
-        ds.send(new DatagramPacket(reply,reply.length,p.getAddress(),p.getPort()));
-        ds.close();
+        sentence = sentence.replace("tbh", "to be honest");
+        sentence = sentence.replace("ig", "I guess");
+        sentence = sentence.replace("tbf", "to be fair");
+        sentence = sentence.replace("atm", "at the moment");
+        sentence = sentence.replace("irl", "in real life");
+        sentence = sentence.replace("lol", "laughing out loud");
+        sentence = sentence.replace("asap", "as soon as possible");
+        sentence = sentence.replace("omg", "oh my God");
+        sentence = sentence.replace("ttyl", "talk to you later");
+        sentence = sentence.replace("idk", "I don't know");
+        sentence = sentence.replace("nvm", "never mind");
+
+        byte[] reply = sentence.getBytes();
+
+        socket.send(new DatagramPacket(
+                reply, reply.length,
+                receivedPacket.getAddress(), receivedPacket.getPort()));
+
+        socket.close();
     }
 }
