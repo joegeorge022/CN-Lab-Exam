@@ -86,13 +86,10 @@ public class server {
         System.out.println("Client Connected.");
 
         ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
-
         int n = in.readInt();
-
         int[][] matrix = (int[][]) in.readObject();
 
         System.out.println("\nReceived Matrix:");
-
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++)
                 System.out.print(matrix[i][j]+" ");
@@ -130,7 +127,6 @@ public class server {
         System.out.println("\nMatrix Type : "+result);
 
         DataOutputStream out = new DataOutputStream(socket.getOutputStream());
-
         out.writeUTF(result);
 
         socket.close();
