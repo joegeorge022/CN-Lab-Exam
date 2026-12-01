@@ -8,9 +8,8 @@ public class client {
         InetAddress ip=InetAddress.getByName("localhost");
 
         System.out.print("Enter sentence: ");
-        String sentence = sc.nextLine();
-        byte[] sendData = sentence.getBytes();
-        ds.send(new DatagramPacket(sendData,sendData.length,ip,5501));
+        byte[] sentence = sc.nextLine().getBytes();
+        ds.send(new DatagramPacket(sentence, sentence.length, ip, 5501));
 
         DatagramPacket receivePacket = new DatagramPacket(new byte[2048], 2048);
         ds.receive(receivePacket);
