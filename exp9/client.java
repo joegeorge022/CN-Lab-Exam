@@ -2,17 +2,19 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 
-public class client {
+class client {
     public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
         Socket s = new Socket("localhost", 5005);
+
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+        Scanner in = new Scanner(s.getInputStream());
 
         System.out.print("Enter filename: ");
-        String name = sc.nextLine();
-        out.println(name);
+        out.println(sc.nextLine());
 
-        s.getInputStream().transferTo(System.out);
+        while (in.hasNextLine())
+            System.out.println(in.nextLine());
 
         s.close();
     }

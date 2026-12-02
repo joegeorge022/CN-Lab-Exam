@@ -1,9 +1,8 @@
 import java.io.*;
 import java.net.*;
-import java.nio.file.*;
 import java.util.*;
 
-public class server {
+class server {
     public static void main(String[] args) throws Exception {
         ServerSocket ss = new ServerSocket(5005);
 
@@ -17,18 +16,17 @@ public class server {
                     String name = in.nextLine();
                     File f = new File(name);
 
-                    out.println("Server PID: " + ProcessHandle.current().pid());
-                    out.println("Thread ID: " + Thread.currentThread().threadId());
-
-                    if (f.exists() && f.isFile()) {
+                    if (f.exists()) {
                         out.println("File Found");
-                        Files.copy(f.toPath(), s.getOutputStream());
+
+                        Scanner file = new Scanner(f);
+                        while (file.hasNextLine())
+                            out.println(file.nextLine());
                     } else {
                         out.println("File Not Found");
                     }
 
                     s.close();
-
                 } catch (Exception e) {
                     System.out.println(e);
                 }
