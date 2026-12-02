@@ -21,7 +21,5 @@ public class main1 {
             System.out.println("Palindrome");
         else
             System.out.println("Not Palindrome");
-
-        sc.close();
     }
 }

@@ -1,30 +1,26 @@
 //Count Vowels, Consonants, Word Count
 import java.util.*;
 
-public class main {
+public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        
-        System.out.print("Enter a sentence: ");
-        String str = sc.nextLine().toLowerCase();
-        
-        int vowels = 0, consonants = 0;
+        int v = 0, c = 0;
 
-        for (int i = 0; i < str.length(); i++) {
-            char ch = str.charAt(i);
-            
+        System.out.println("Enter Sentence: ");
+        String str = sc.nextLine().toLowerCase();
+        String[] words = str.trim().split(" ");
+
+        for (char ch : str.toCharArray()) {
             if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
-                vowels++;
-            } else if (ch >= 'a' && ch <= 'z') {
-                consonants++;
+              v++;
+            }
+            else if (ch >= 'a' && ch <= 'z') {
+              c++;
             }
         }
 
-        // Split by space to count words
-        String[] words = str.trim().split(" ");
-
-        System.out.println("Vowels: " + vowels);
-        System.out.println("Consonants: " + consonants);
-        System.out.println("Words: " + words.length);
+        System.out.println("Vowel count: " + v);
+        System.out.println("Consonant count: " + c);
+        System.out.println("Word count: " + words.length);
     }
 }
