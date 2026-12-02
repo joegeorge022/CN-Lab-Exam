@@ -1,23 +1,22 @@
-// SENTENCE REVERSE AND PALINDROME CHECKER
+// Sentence reverse and Palindrome Checker
 import java.util.*;
 
-public class main1 {
+public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         System.out.print("Enter sentence: ");
-        String str = sc.nextLine();
+        String str = sc.nextLine().toLowerCase();
 
-        System.out.println("Uppercase: " + str.toUpperCase());
-        System.out.println("Lowercase: " + str.toLowerCase());
+        System.out.println("Lowercase: " + str);
 
-        String newstr = str.replaceAll("\\s+", "");
-        System.out.println("Without spaces: " + newstr);
+        str = str.replaceAll(" ", "");
+        System.out.println("Without spaces: " + str);
 
-        String rev = new StringBuilder(newstr).reverse().toString();
+        String rev = new StringBuilder(str).reverse().toString();
         System.out.println("Reverse: " + rev);
 
-        if (newstr.equalsIgnoreCase(rev))
+        if (str.equals(rev))
             System.out.println("Palindrome");
         else
             System.out.println("Not Palindrome");
