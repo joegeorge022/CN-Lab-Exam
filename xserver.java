@@ -5,7 +5,6 @@ import java.util.*;
 class xserver {
     public static void main(String[] args) throws Exception {
         ServerSocket ss = new ServerSocket(5006);
-
         while (true) {
             Socket s = ss.accept();
 
@@ -20,7 +19,6 @@ class xserver {
 
             if (f.exists()) {
                 out.println("File Found");
-
                 Scanner file = new Scanner(f);
                 while (file.hasNextLine())
                     out.println(file.nextLine());

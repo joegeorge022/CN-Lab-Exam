@@ -7,14 +7,15 @@ class xclient {
         Scanner sc = new Scanner(System.in);
         Socket s = new Socket("localhost", 5006);
 
-        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
         Scanner in = new Scanner(s.getInputStream());
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
         System.out.print("Enter filename: ");
         out.println(sc.nextLine());
 
-        while (in.hasNextLine())
+        while (in.hasNextLine()){
             System.out.println(in.nextLine());
+        }
 
         s.close();
     }
