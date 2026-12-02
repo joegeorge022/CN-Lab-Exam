@@ -5,7 +5,7 @@ import java.util.*;
 class xclient {
     public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
-        Socket s = new Socket("localhost", 5005);
+        Socket s = new Socket("localhost", 5006);
 
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
         Scanner in = new Scanner(s.getInputStream());

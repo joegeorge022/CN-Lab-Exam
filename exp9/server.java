@@ -9,32 +9,26 @@ class server {
         while (true) {
             Socket s = ss.accept();
 
-            new Thread(() -> {
-                try {
-                    Scanner in = new Scanner(s.getInputStream());
-                    PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+            Scanner in = new Scanner(s.getInputStream());
+            PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
-                    String name = in.nextLine();
-                    File f = new File(name);
+            String name = in.nextLine();
+            File f = new File(name);
 
-                    out.println("Server PID: " + ProcessHandle.current().pid());
-                    out.println("Thread ID: " + Thread.currentThread().threadId());
+            out.println("Server PID: " + ProcessHandle.current().pid());
+            out.println("Thread ID: " + Thread.currentThread().threadId());
 
-                    if (f.exists()) {
-                        out.println("File Found");
+            if (f.exists()) {
+                out.println("File Found");
 
-                        Scanner file = new Scanner(f);
-                        while (file.hasNextLine())
-                            out.println(file.nextLine());
-                    } else {
-                        out.println("File Not Found");
-                    }
+                Scanner file = new Scanner(f);
+                while (file.hasNextLine())
+                    out.println(file.nextLine());
+            } else {
+                out.println("File Not Found");
+            }
 
-                    s.close();
-                } catch (Exception e) {
-                    System.out.println(e);
-                }
-            }).start();
+            s.close();
         }
     }
 }
