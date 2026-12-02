@@ -4,23 +4,16 @@ import java.util.*;
 
 public class xclient {
     public static void main(String[] args) throws Exception {
-        Socket s = new Socket("localhost", 5008);
         Scanner sc = new Scanner(System.in);
-        
-        Scanner in = new Scanner(s.getInputStream());
+        Socket s = new Socket("localhost", 5005);
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
-        System.out.print("Enter your name: ");
-        out.println(sc.nextLine());
+        System.out.print("Enter filename: ");
+        String name = sc.nextLine();
+        out.println(name);
 
-        new Thread(() -> {
-            while (in.hasNextLine())
-                System.out.println(in.nextLine());
-        }).start();
+        s.getInputStream().transferTo(System.out);
 
-        while (true) {
-            String msg = sc.nextLine();
-            out.println(msg);
-        }
+        s.close();
     }
 }
