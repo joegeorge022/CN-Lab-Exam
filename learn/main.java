@@ -1,7 +1,7 @@
 //Count Vowels, Consonants, Word Count
 import java.util.*;
 
-public class Main {
+public class main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int v = 0, c = 0;
