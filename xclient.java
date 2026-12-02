@@ -1,22 +1,26 @@
-import java.net.*;
 import java.io.*;
+import java.net.*;
 import java.util.*;
 
-class xclient {
+public class xclient {
     public static void main(String[] args) throws Exception {
-        Socket s = new Socket("localhost", 5006);
-        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
-        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+        Socket s = new Socket("localhost", 5008);
+
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter name: "); out.println(sc.nextLine());
+        Scanner in = new Scanner(s.getInputStream());
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+
+        System.out.print("Enter your name: ");
+        out.println(sc.nextLine());
+
         new Thread(() -> {
-            try { String msg; while ((msg = in.readLine()) != null) System.out.println(msg); }
-            catch (Exception e) {}
+            while (in.hasNextLine())
+                System.out.println(in.nextLine());
         }).start();
+
         while (true) {
-            String msg = sc.nextLine(); out.println(msg);
-            if (msg.equals("/exit")) break;
+            String msg = sc.nextLine();
+            out.println(msg);
         }
-        s.close();
     }
 }

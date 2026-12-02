@@ -1,38 +1,50 @@
-import java.net.*;
 import java.io.*;
+import java.net.*;
 import java.util.*;
 
-class server {
-    static Vector<PrintWriter> v = new Vector<>();
+public class Server extends Thread {
+    static Vector<PrintWriter> clients = new Vector<>();
+    Socket s;
+
+    Server(Socket s) {
+        this.s = s;
+    }
+
+    static void broadcast(String msg, PrintWriter sender) {
+        System.out.println(msg);
+
+        for (PrintWriter out : clients) {
+            if (out != sender)
+                out.println(msg);
+        }
+    }
+
+    public void run() {
+        try {
+            Scanner in = new Scanner(s.getInputStream());
+            PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+
+            String name = in.nextLine();
+            clients.add(out);
+
+            broadcast(name + " joined the chat.", out);
+
+            while (in.hasNextLine()) {
+                String msg = in.nextLine();
+                broadcast(name + ": " + msg, out);
+            }
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
 
     public static void main(String[] args) throws Exception {
-        ServerSocket ss = new ServerSocket(5005);
-        System.out.println("Server Started");
+        ServerSocket ss = new ServerSocket(5008);
 
         while (true) {
             Socket s = ss.accept();
-            new Thread(() -> {
-                PrintWriter out = null; String name = "";
-                try {
-                    BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
-                    out = new PrintWriter(s.getOutputStream(), true);
-                    name = in.readLine(); v.add(out);
-                    System.out.println(name + " joined the chat");
-                    for (PrintWriter p : v) if (p != out) p.println(name + " joined the chat");
-
-                    String msg;
-                    while ((msg = in.readLine()) != null && !msg.equals("/exit"))
-                        for (PrintWriter p : v) if (p != out) p.println(name + ": " + msg);
-                } catch (Exception e) {
-                } finally {
-                    if (out != null) {
-                        v.remove(out);
-                        System.out.println(name + " left the chat");
-                        for (PrintWriter p : v) p.println(name + " left the chat");
-                    }
-                    try { s.close(); } catch (Exception e) {}
-                }
-            }).start();
+            new Server(s).start();
         }
     }
 }
