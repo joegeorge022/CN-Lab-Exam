@@ -3,25 +3,35 @@ import java.io.*;
 import java.util.*;
 
 class server {
-    static Vector<PrintWriter> clients = new Vector<>();
+    static Vector<PrintWriter> v = new Vector<>();
 
     public static void main(String[] args) throws Exception {
-        ServerSocket ss = new ServerSocket(5502);
+        ServerSocket ss = new ServerSocket(5005);
+        System.out.println("Server Started");
+
         while (true) {
             Socket s = ss.accept();
             new Thread(() -> {
+                PrintWriter out = null; String name = "";
                 try {
-                    BufferedReader in = new BufferedReader(
-                        new InputStreamReader(s.getInputStream()));
-                    PrintWriter out = new PrintWriter(
-                        s.getOutputStream(), true);
-                    clients.add(out);
+                    BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+                    out = new PrintWriter(s.getOutputStream(), true);
+                    name = in.readLine(); v.add(out);
+                    System.out.println(name + " joined the chat");
+                    for (PrintWriter p : v) if (p != out) p.println(name + " joined the chat");
+
                     String msg;
-                    while ((msg = in.readLine()) != null)
-                        for (PrintWriter c : clients) c.println(msg);
-                    clients.remove(out);
-                    s.close();
-                } catch (Exception e) {}
+                    while ((msg = in.readLine()) != null && !msg.equals("/exit"))
+                        for (PrintWriter p : v) if (p != out) p.println(name + ": " + msg);
+                } catch (Exception e) {
+                } finally {
+                    if (out != null) {
+                        v.remove(out);
+                        System.out.println(name + " left the chat");
+                        for (PrintWriter p : v) p.println(name + " left the chat");
+                    }
+                    try { s.close(); } catch (Exception e) {}
+                }
             }).start();
         }
     }

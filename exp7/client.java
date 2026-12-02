@@ -1,26 +1,21 @@
 import java.net.*;
 import java.io.*;
+import java.util.*;
 
 class client {
     public static void main(String[] args) throws Exception {
-        Socket s = new Socket("localhost",5502);
-        BufferedReader in = new BufferedReader(
-            new InputStreamReader(s.getInputStream()));
-        PrintWriter out = new PrintWriter(s.getOutputStream(),true);
-        BufferedReader kb = new BufferedReader(
-            new InputStreamReader(System.in));
-
+        Socket s = new Socket("localhost", 5005);
+        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter name: "); out.println(sc.nextLine());
         new Thread(() -> {
-            try {
-                String m;
-                while ((m=in.readLine())!=null) System.out.println(m);
-            } catch (Exception e) {}
+            try { String msg; while ((msg = in.readLine()) != null) System.out.println(msg); }
+            catch (Exception e) {}
         }).start();
-
-        String m;
-        while ((m=kb.readLine())!=null) {
-            if (m.equalsIgnoreCase("exit")) break;
-            out.println(m);
+        while (true) {
+            String msg = sc.nextLine(); out.println(msg);
+            if (msg.equals("/exit")) break;
         }
         s.close();
     }
