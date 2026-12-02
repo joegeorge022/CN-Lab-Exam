@@ -2,7 +2,7 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 
-class xclient {
+class tcpclient {
     public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
         Socket s = new Socket("localhost", 5006);
@@ -10,13 +10,15 @@ class xclient {
         Scanner in = new Scanner(s.getInputStream());
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
-        System.out.print("Enter filename: ");
-        out.println(sc.nextLine());
+        System.out.print("Enter message: ");
+        String input = sc.nextLine();
 
-        while (in.hasNextLine()){
-            System.out.println(in.nextLine());
-        }
+        out.println(input);
+
+        String response = in.nextLine();
+        System.out.println("Server: " + response);
 
         s.close();
     }
 }
+
