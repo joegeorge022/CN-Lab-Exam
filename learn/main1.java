@@ -1,4 +1,4 @@
-//SENTENCE REVERSE AND PALINDROME CHECKER
+// SENTENCE REVERSE AND PALINDROME CHECKER
 import java.util.*;
 
 public class main1 {
@@ -12,12 +12,12 @@ public class main1 {
         System.out.println("Lowercase: " + str.toLowerCase());
 
         String newstr = str.replaceAll("\\s+", "");
-        System.out.println("Without spaces: " + s);
+        System.out.println("Without spaces: " + newstr);
 
         String rev = new StringBuilder(newstr).reverse().toString();
         System.out.println("Reverse: " + rev);
 
-        if (s.equalsIgnoreCase(rev))
+        if (newstr.equalsIgnoreCase(rev))
             System.out.println("Palindrome");
         else
             System.out.println("Not Palindrome");
