@@ -5,7 +5,7 @@ import java.util.*;
 
 public class xserver {
     public static void main(String[] args) throws Exception {
-        ServerSocket ss = new ServerSocket(5005);
+        ServerSocket ss = new ServerSocket(5006);
 
         while (true) {
             Socket s = ss.accept();
