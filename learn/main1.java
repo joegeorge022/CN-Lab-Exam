@@ -1,5 +1,3 @@
-package extra;
-
 //SENTENCE REVERSE AND PALINDROME CHECKER
 import java.util.*;
 
