@@ -10,8 +10,12 @@ class scam {
 
         File f = new File(name);
 
+        System.out.println("Server PID: " + ProcessHandle.current().pid());
+        System.out.println("Thread ID: " + Thread.currentThread().threadId());
+
         if (f.exists()) {
             System.out.println("File Found");
+
             Scanner in = new Scanner(f);
             while (in.hasNextLine())
                 System.out.println(in.nextLine());

@@ -8,6 +8,7 @@ class server {
 
         while (true) {
             Socket s = ss.accept();
+
             new Thread(() -> {
                 try {
                     Scanner in = new Scanner(s.getInputStream());
@@ -15,6 +16,9 @@ class server {
 
                     String name = in.nextLine();
                     File f = new File(name);
+
+                    out.println("Server PID: " + ProcessHandle.current().pid());
+                    out.println("Thread ID: " + Thread.currentThread().threadId());
 
                     if (f.exists()) {
                         out.println("File Found");
